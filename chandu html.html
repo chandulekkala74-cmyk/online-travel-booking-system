@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelEase - Online Travel Booking System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #222;
+        }
+
+        /* Navigation */
+        nav {
+            background: #0b5ed7;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav h2 {
+            font-size: 25px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        nav ul li a:hover {
+            color: #ffd43b;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 520px;
+            background:
+                linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 30px;
+        }
+
+        .hero-content h1 {
+            font-size: 52px;
+            margin-bottom: 15px;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .search-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            max-width: 900px;
+            margin: auto;
+            color: #222;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.25);
+        }
+
+        .search-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        button {
+            border: none;
+            background: #0b5ed7;
+            color: white;
+            padding: 13px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #084298;
+        }
+
+        /* Sections */
+        section {
+            padding: 60px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-title h2 {
+            font-size: 34px;
+            color: #0b5ed7;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #666;
+        }
+
+        /* Destinations */
+        .destinations {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .destination-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .destination-card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+
+        .destination-info {
+            padding: 20px;
+        }
+
+        .destination-info h3 {
+            margin-bottom: 8px;
+            color: #0b5ed7;
+        }
+
+        .destination-info p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #198754;
+            margin-bottom: 15px;
+        }
+
+        /* Booking */
+        .booking-container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group label {
+            font-weight: bold;
+        }
+
+        .full {
+            grid-column: 1 / 3;
+        }
+
+        .booking-container button {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        /* Booking Details */
+        .booking-result {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: #e8f5e9;
+            border-left: 5px solid #198754;
+            border-radius: 8px;
+        }
+
+        .booking-result h3 {
+            color: #198754;
+            margin-bottom: 12px;
+        }
+
+        .booking-result p {
+            margin: 7px 0;
+        }
+
+        /* Services */
+        .services {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .service-card .icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 10px;
+            color: #0b5ed7;
+        }
+
+        .service-card p {
+            color: #666;
+        }
+
+        /* Contact */
+        .contact {
+            background: #0b5ed7;
+            color: white;
+            text-align: center;
+        }
+
+        .contact h2 {
+            margin-bottom: 15px;
+        }
+
+        .contact p {
+            margin: 8px;
+        }
+
+        /* Footer */
+        footer {
+            background: #062b63;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .search-row {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .destinations {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .services {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 12px;
+                font-size: 13px;
+            }
+
+            .hero-content h1 {
+                font-size: 35px;
+            }
+
+            .search-row,
+            .destinations,
+            .services,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+
+            section {
+                padding: 40px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav>
+    <h2>✈ TravelEase</h2>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#booking">Book Now</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>Explore The World</h1>
+
+        <p>
+            Discover amazing destinations and book your next adventure with us.
+        </p>
+
+        <div class="search-box">
+
+            <div class="search-row">
+
+                <input
+                    type="text"
+                    id="searchDestination"
+                    placeholder="Enter destination"
+                >
+
+                <input
+                    type="date"
+                    id="searchDate"
+                >
+
+                <select id="searchTravelers">
+                    <option value="">Travelers</option>
+                    <option>1 Traveler</option>
+                    <option>2 Travelers</option>
+                    <option>3 Travelers</option>
+                    <option>4 Travelers</option>
+                    <option>5+ Travelers</option>
+                </select>
+
+                <button onclick="searchTrip()">
+                    Search
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Destinations -->
+<section id="destinations">
+
+    <div class="section-title">
+
+        <h2>Popular Destinations</h2>
+
+        <p>
+            Choose your favorite destination and start your journey.
+        </p>
+
+    </div>
+
+
+    <div class="destinations">
+
+        <!-- Card 1 -->
+        <div class="destination-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=800&q=80"
+                alt="Taj Mahal"
+            >
+
+            <div class="destination-info">
+
+                <h3>Agra, India</h3>
+
+                <p>
+                    Explore the beautiful Taj Mahal and experience Indian history.
+                </p>
+
+                <div class="price">
+                    ₹8,999 / person
+                </div>
+
+                <button onclick="selectDestination('Agra')">
+                    Book Now
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Card 2 -->
+        <div class="destination-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=800&q=80"
+                alt="Thailand"
+            >
+
+            <div class="destination-info">
+
+                <h3>Thailand</h3>
+
+                <p>
+                    Enjoy beaches, islands, food and unforgettable adventures.
+                </p>
+
+                <div class="price">
+                    ₹29,999 / person
+                </div>
+
+                <button onclick="selectDestination('Thailand')">
+                    Book Now
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Card 3 -->
+        <div class="destination-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80"
+                alt="Bali"
+            >
+
+            <div class="destination-info">
+
+                <h3>Bali, Indonesia</h3>
+
+                <p>
+                    Discover temples, beaches, nature and beautiful landscapes.
+                </p>
+
+                <div class="price">
+                    ₹34,999 / person
+                </div>
+
+                <button onclick="selectDestination('Bali')">
+                    Book Now
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Card 4 -->
+        <div class="destination-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80"
+                alt="Paris"
+            >
+
+            <div class="destination-info">
+
+                <h3>Paris, France</h3>
+
+                <p>
+                    Visit the Eiffel Tower and experience the beauty of Paris.
+                </p>
+
+                <div class="price">
+                    ₹79,999 / person
+                </div>
+
+                <button onclick="selectDestination('Paris')">
+                    Book Now
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Card 5 -->
+        <div class="destination-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80"
+                alt="Dubai"
+            >
+
+            <div class="destination-info">
+
+                <h3>Dubai, UAE</h3>
+
+                <p>
+                    Experience luxury, shopping, desert safaris and modern attractions.
+                </p>
+
+                <div class="price">
+                    ₹49,999 / person
+                </div>
+
+                <button onclick="selectDestination('Dubai')">
+                    Book Now
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Card 6 -->
+        <div class="destination-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=800&q=80"
+                alt="Mountain"
+            >
+
+            <div class="destination-info">
+
+                <h3>Manali, India</h3>
+
+                <p>
+                    Enjoy mountains, snow, adventure activities and nature.
+                </p>
+
+                <div class="price">
+                    ₹12,999 / person
+                </div>
+
+                <button onclick="selectDestination('Manali')">
+                    Book Now
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Booking Section -->
+<section id="booking">
+
+    <div class="section-title">
+
+        <h2>Book Your Trip</h2>
+
+        <p>
+            Fill in your details to confirm your travel booking.
+        </p>
+
+    </div>
+
+
+    <div class="booking-container">
+
+        <form id="bookingForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>Full Name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Email</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Phone Number</label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="Enter phone number"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Destination</label>
+
+                    <select id="destination" required>
+
+                        <option value="">Select Destination</option>
+
+                        <option value="Agra">Agra - ₹8,999</option>
+
+                        <option value="Manali">Manali - ₹12,999</option>
+
+                        <option value="Thailand">Thailand - ₹29,999</option>
+
+                        <option value="Bali">Bali - ₹34,999</option>
+
+                        <option value="Dubai">Dubai - ₹49,999</option>
+
+                        <option value="Paris">Paris - ₹79,999</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Travel Date</label>
+
+                    <input
+                        type="date"
+                        id="travelDate"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Number of Travelers</label>
+
+                    <input
+                        type="number"
+                        id="travelers"
+                        min="1"
+                        max="20"
+                        value="1"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label>Special Requirements</label>
+
+                    <input
+                        type="text"
+                        id="requirements"
+                        placeholder="Any special requirements?"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <button type="submit">
+                Confirm Booking
+            </button>
+
+        </form>
+
+
+        <!-- Result -->
+        <div class="booking-result" id="bookingResult">
+
+            <h3>✓ Booking Successful!</h3>
+
+            <p id="bookingDetails"></p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Services -->
+<section id="services">
+
+    <div class="section-title">
+
+        <h2>Our Services</h2>
+
+        <p>
+            Everything you need for a comfortable journey.
+        </p>
+
+    </div>
+
+
+    <div class="services">
+
+        <div class="service-card">
+
+            <div class="icon">✈️</div>
+
+            <h3>Flight Booking</h3>
+
+            <p>
+                Find and book flights to your favorite destinations.
+            </p>
+
+        </div>
+
+
+        <div class="service-card">
+
+            <div class="icon">🏨</div>
+
+            <h3>Hotel Booking</h3>
+
+            <p>
+                Book comfortable hotels at affordable prices.
+            </p>
+
+        </div>
+
+
+        <div class="service-card">
+
+            <div class="icon">🚕</div>
+
+            <h3>Transport</h3>
+
+            <p>
+                Arrange transportation for your complete journey.
+            </p>
+
+        </div>
+
+
+        <div class="service-card">
+
+            <div class="icon">🗺️</div>
+
+            <h3>Tour Packages</h3>
+
+            <p>
+                Choose customized tour packages for your trip.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Contact -->
+<section class="contact" id="contact">
+
+    <h2>Contact TravelEase</h2>
+
+    <p>📧 Email: support@travelease.com</p>
+
+    <p>📞 Phone: +91 98765 43210</p>
+
+    <p>📍 Chennai, Tamil Nadu, India</p>
+
+</section>
+
+
+<!-- Footer -->
+<footer>
+
+    <p>
+        © 2026 TravelEase | Online Travel Booking System
+    </p>
+
+</footer>
+
+
+<script>
+
+    // Destination selection
+    function selectDestination(place) {
+
+        document.getElementById("destination").value = place;
+
+        document.getElementById("booking").scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+
+
+    // Search trip
+    function searchTrip() {
+
+        const destination =
+            document.getElementById("searchDestination").value;
+
+        const date =
+            document.getElementById("searchDate").value;
+
+        const travelers =
+            document.getElementById("searchTravelers").value;
+
+        if (destination === "") {
+
+            alert("Please enter a destination.");
+
+            return;
+        }
+
+        alert(
+            "Searching trips to " +
+            destination +
+            (date ? " on " + date : "") +
+            (travelers ? " for " + travelers : "")
+        );
+
+    }
+
+
+    // Booking form
+    document
+        .getElementById("bookingForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const name =
+                document.getElementById("name").value;
+
+            const email =
+                document.getElementById("email").value;
+
+            const phone =
+                document.getElementById("phone").value;
+
+            const destination =
+                document.getElementById("destination").value;
+
+            const travelDate =
+                document.getElementById("travelDate").value;
+
+            const travelers =
+                document.getElementById("travelers").value;
+
+            const requirements =
+                document.getElementById("requirements").value;
+
+
+            // Generate booking ID
+            const bookingID =
+                "TRV" +
+                Math.floor(
+                    100000 +
+                    Math.random() * 900000
+                );
+
+
+            // Prices
+            const prices = {
+
+                "Agra": 8999,
+
+                "Manali": 12999,
+
+                "Thailand": 29999,
+
+                "Bali": 34999,
+
+                "Dubai": 49999,
+
+                "Paris": 79999
+
+            };
+
+
+            const total =
+                prices[destination] *
+                Number(travelers);
+
+
+            // Display booking details
+            document.getElementById(
+                "bookingDetails"
+            ).innerHTML = `
+
+                <strong>Booking ID:</strong>
+                ${bookingID}<br>
+
+                <strong>Name:</strong>
+                ${name}<br>
+
+                <strong>Email:</strong>
+                ${email}<br>
+
+                <strong>Phone:</strong>
+                ${phone}<br>
+
+                <strong>Destination:</strong>
+                ${destination}<br>
+
+                <strong>Travel Date:</strong>
+                ${travelDate}<br>
+
+                <strong>Travelers:</strong>
+                ${travelers}<br>
+
+                <strong>Special Requirements:</strong>
+                ${requirements || "None"}<br>
+
+                <strong>Total Amount:</strong>
+                ₹${total.toLocaleString("en-IN")}
+
+            `;
+
+
+            document.getElementById(
+                "bookingResult"
+            ).style.display = "block";
+
+
+            document.getElementById(
+                "bookingResult"
+            ).scrollIntoView({
+                behavior: "smooth"
+            });
+
+
+            alert(
+                "Booking confirmed successfully! Your Booking ID is " +
+                bookingID
+            );
+
+        });
+
+</script>
+
+</body>
+</html>
